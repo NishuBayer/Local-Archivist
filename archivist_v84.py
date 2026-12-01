@@ -35,7 +35,7 @@ else:
 import requests
 from requests import RequestException
 from PySide6.QtCore import QObject, QPoint, QRect, QSize, QSettings, QThread, Signal, Qt, QTimer, QDateTime, QDate, QTime, QSignalBlocker
-from PySide6.QtGui import QColor, QCursor, QIcon, QPainter, QPainterPath, QPen, QPixmap, QPolygon
+from PySide6.QtGui import QColor, QCursor, QIcon, QPainter, QPainterPath, QPalette, QPen, QPixmap, QPolygon
 from PySide6.QtSvg import QSvgRenderer
 from PySide6.QtWidgets import (
     QAbstractItemView,
@@ -6465,6 +6465,24 @@ def _close_pyinstaller_splash() -> None:
 
 def main() -> int:
     app = QApplication([])
+    # Use an explicit light palette so Windows/macOS/Linux dark-mode settings
+    # cannot alter the application appearance.
+    light_palette = app.style().standardPalette()
+    light_palette.setColor(QPalette.Window, QColor("#f5f5f7"))
+    light_palette.setColor(QPalette.WindowText, QColor("#0b1437"))
+    light_palette.setColor(QPalette.Base, QColor("#ffffff"))
+    light_palette.setColor(QPalette.AlternateBase, QColor("#f3f6fb"))
+    light_palette.setColor(QPalette.Text, QColor("#0b1437"))
+    light_palette.setColor(QPalette.Button, QColor("#ffffff"))
+    light_palette.setColor(QPalette.ButtonText, QColor("#0b1437"))
+    light_palette.setColor(QPalette.ToolTipBase, QColor("#ffffff"))
+    light_palette.setColor(QPalette.ToolTipText, QColor("#0b1437"))
+    light_palette.setColor(QPalette.Highlight, QColor("#2f72d6"))
+    light_palette.setColor(QPalette.HighlightedText, QColor("#ffffff"))
+    light_palette.setColor(QPalette.Disabled, QPalette.WindowText, QColor("#7a8191"))
+    light_palette.setColor(QPalette.Disabled, QPalette.Text, QColor("#7a8191"))
+    light_palette.setColor(QPalette.Disabled, QPalette.ButtonText, QColor("#7a8191"))
+    app.setPalette(light_palette)
     app.setOrganizationName(APP_ORG)
     app.setApplicationName(APP_NAME)
     # PyInstaller's bootloader splash is not a Qt window and cannot be
