@@ -5652,6 +5652,43 @@ class MainWindow(QMainWindow):
                 background: #f5f5f7;
             }
 
+            QTabWidget::pane {
+                background: #f5f5f7;
+                border: 1px solid #d8dbe3;
+                top: -1px;
+            }
+
+            QTabBar {
+                background: #f5f5f7;
+            }
+
+            QTabBar::tab {
+                background: #eef1f6;
+                color: #0b1437;
+                border: 1px solid #cfd5df;
+                border-bottom: none;
+                padding: 8px 16px;
+                margin-right: 2px;
+                min-width: 86px;
+                font-weight: 600;
+            }
+
+            QTabBar::tab:hover {
+                background: #e3edff;
+                color: #0b1437;
+            }
+
+            QTabBar::tab:selected {
+                background: #ffffff;
+                color: #0b1437;
+                border-color: #aeb8c7;
+            }
+
+            QTabBar::tab:disabled {
+                background: #e7e9ed;
+                color: #657084;
+            }
+
             QGroupBox#settingsCard {
                 background: #ffffff;
                 border: 1px solid #d8dbe3;
